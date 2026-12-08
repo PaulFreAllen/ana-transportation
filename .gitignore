@@ -13,3 +13,6 @@ dist/
 .DS_Store
 *.local
 *.log
+
+# Supabase local CLI temp files
+supabase/.temp/

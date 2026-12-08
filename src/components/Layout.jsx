@@ -5,36 +5,6 @@ import { COMPANY } from '../config.js'
 const dev = import.meta.env.DEV
 export const shown = (v, hint) => v || (dev ? hint : null)
 
-function Icon({ name }) {
-  const p = {
-    clock: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z',
-    mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
-    phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z',
-  }[name]
-  return <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={p} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-}
-
-function UtilityBar() {
-  const items = [
-    ['clock', shown(COMPANY.hours, 'Add hours in config.js'), null],
-    ['mail', shown(COMPANY.email, 'Add email in config.js'), COMPANY.email ? `mailto:${COMPANY.email}` : null],
-    ['phone', shown(COMPANY.phone, 'Add phone in config.js'), COMPANY.phone ? `tel:${COMPANY.phone.replace(/[^\d+]/g, '')}` : null],
-  ].filter(i => i[1])
-  if (!items.length) return null
-  return (
-    <div className="utility">
-      <div className="wrap">
-        {items.map(([n, t, href]) => (
-          <span key={n}>
-            <Icon name={n} />
-            {href ? <a href={href}>{t}</a> : t}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 const logoSrc = `${import.meta.env.BASE_URL}logo.png`
 
 export default function Layout() {
@@ -52,18 +22,20 @@ export default function Layout() {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          entry.target.classList.remove('above')
           entry.target.classList.add('in')
-          io.unobserve(entry.target)
+        } else {
+          entry.target.classList.remove('in')
+          if (entry.boundingClientRect.top < 0) entry.target.classList.add('above')
+          else entry.target.classList.remove('above')
         }
       })
-    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' })
-    targets.forEach((el, idx) => {
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+    targets.forEach((el) => {
       el.classList.add('reveal')
       if (el.matches('.card, .path, .steps li')) {
         const siblingIndex = Array.from(el.parentElement?.children || []).indexOf(el)
-        el.style.setProperty('--d', `${Math.min(siblingIndex, 5) * 75}ms`)
-      } else if (idx === 0) {
-        el.style.setProperty('--d', '0ms')
+        el.style.setProperty('--d', `${Math.min(siblingIndex, 5) * 90}ms`)
       }
       io.observe(el)
     })
@@ -88,7 +60,6 @@ export default function Layout() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <UtilityBar />
       <header className="site-header">
         <div className="wrap bar">
           <Link to="/" className="brand" aria-label="ANA Transportation Inc. home"><img src={logoSrc} alt="ANA Transportation Inc." width="151" height="56" /></Link>
