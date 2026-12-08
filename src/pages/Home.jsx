@@ -15,11 +15,10 @@ export default function Home() {
       <div className="wrap hero-grid">
         <div>
           <Eyebrow>Welcome to ANA Transportation Inc.</Eyebrow>
-          <h1 className="mega">Clear pay.<br /><em>Clear costs.</em><br />Drive with ANA.</h1>
-          <p className="lead">We are hiring company drivers and owner-operators. See the rates and every expense before you apply.</p>
+          <h1 className="mega">Clear pay.<br />Clear costs.<br /><em>Drive with ANA.</em></h1>
+          <p className="lead">We are hiring drivers.</p>
           <div className="btn-row">
-            <Link to="/apply?type=driver" className="btn btn-primary">Apply as a company driver <span aria-hidden="true">→</span></Link>
-            <Link to="/apply?type=owner" className="btn btn-ghost">Apply as an owner-operator</Link>
+            <Link to="/apply" className="btn btn-primary">Apply now <span aria-hidden="true">→</span></Link>
           </div>
         </div>
         <aside className="glass" aria-label="Compensation at a glance">
@@ -58,7 +57,7 @@ export default function Home() {
         </article>
         <article className="path">
           <h3>Owner-operators</h3>
-          <p>Bring your own truck. ANA dispatches it, and street loads are available.</p>
+          <p>Bring your own truck. ANA dispatches it — {OWNER.freight.toLowerCase()}.</p>
           <p className="rate">{OWNER.dispatch} of gross</p>
           <Link to="/owner-operators" className="btn btn-primary">Owner-operator terms <span aria-hidden="true">→</span></Link>
         </article>

@@ -9,18 +9,23 @@ export const COMPANY = {
   hours: '',    // e.g. 'Mon-Fri 8am-6pm'
 }
 
-// NOTE: the "3 RPM" mileage incentive is intentionally NOT published until confirmed.
+// Weekly gross figures reflect loads paying $3.00 per mile (3 RPM).
 export const DRIVER = {
   cpm: '$0.75',
   share: '32%',
   monthly: [['Insurance', '$500'], ['ELD', '$150']],
-  oneTime: [['Sign-in payment', '$500']],
-  gross: { team: '$18,000–$20,000', solo: '$13,000–$15,000+' },
+  oneTime: [['Sign-on / sign-in', '$500']],
+  gross: {
+    team: '$18,000–$20,000',
+    solo: '$13,000–$15,000+',
+    rate: '$3.00/mi (3 RPM)',
+  },
 }
 export const OWNER = {
   dispatch: '10%',
+  freight: 'Street loads, mostly dedicated lanes',
   monthly: [['Insurance', '$500'], ['ELD', '$150']],
-  escrow: '$250–$2,500',
+  escrow: '$2,500',
 }
 export const STEPS = [
   ['Choose your opportunity', 'Company driver or owner-operator.'],

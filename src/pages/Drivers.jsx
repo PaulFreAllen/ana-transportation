@@ -1,5 +1,5 @@
 import { PageHero, Rows, Steps, CtaBand, usePageTitle } from '../components/ui.jsx'
-import { DRIVER } from '../config.js'
+import { DRIVER, OWNER } from '../config.js'
 
 export default function Drivers() {
   usePageTitle('Company Drivers')
@@ -8,11 +8,12 @@ export default function Drivers() {
 
     <section className="section"><div className="wrap">
       <h2 className="h2">How you are paid</h2>
-      <div className="paths">
-        <article className="path"><p className="mono">Option 1</p><p className="big">{DRIVER.cpm}<small>per mile (CPM)</small></p></article>
-        <article className="path"><p className="mono">Option 2</p><p className="big">{DRIVER.share}<small>of gross revenue</small></p></article>
+      <div className="paths three">
+        <article className="path"><p className="mono">Company Driver · Option 1</p><p className="big">{DRIVER.cpm}<small>per mile (CPM)</small></p></article>
+        <article className="path"><p className="mono">Company Driver · Option 2</p><p className="big">{DRIVER.share}<small>of gross revenue</small></p></article>
+        <article className="path"><p className="mono">Owner-Operator</p><p className="big">{OWNER.dispatch}<small>dispatch fee (of gross)</small></p></article>
       </div>
-      <p className="note">These are two alternative structures. They are not added together.</p>
+      <p className="note">Company drivers choose either {DRIVER.cpm} per mile or {DRIVER.share} of gross revenue (they are not added together). Owner-operators pay a {OWNER.dispatch} dispatch fee from gross.</p>
     </div></section>
 
     <section className="section alt"><div className="wrap">
@@ -26,10 +27,10 @@ export default function Drivers() {
     <section className="section"><div className="wrap">
       <h2 className="h2">Driver positions</h2>
       <div className="paths">
-        <article className="path"><h3>Solo</h3><p className="big sm">{DRIVER.gross.solo}<small>weekly gross revenue</small></p></article>
-        <article className="path"><h3>Team</h3><p className="big sm">{DRIVER.gross.team}<small>weekly gross revenue</small></p></article>
+        <article className="path"><h3>Solo</h3><p className="big sm">{DRIVER.gross.solo}<small>weekly gross · {DRIVER.gross.rate}</small></p></article>
+        <article className="path"><h3>Team</h3><p className="big sm">{DRIVER.gross.team}<small>weekly gross · {DRIVER.gross.rate}</small></p></article>
       </div>
-      <p className="note">These are weekly gross revenue estimates. They are not guaranteed, and they are not your take-home pay.</p>
+      <p className="note">Weekly gross revenue figures are based on loads paying {DRIVER.gross.rate}, before deductions.</p>
     </div></section>
 
     <Steps to="/apply?type=driver" />

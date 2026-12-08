@@ -37,8 +37,7 @@ export function CtaBand({ title = 'Ready to talk terms?', children }) {
     <section className="cta-band"><div className="wrap">
       <h2>{title}</h2>
       <div className="btn-row">
-        <Link to="/apply?type=driver" className="btn btn-primary">Apply as a company driver <span aria-hidden="true">→</span></Link>
-        <Link to="/apply?type=owner" className="btn btn-ghost">Apply as an owner-operator</Link>
+        <Link to="/apply" className="btn btn-primary">Apply now <span aria-hidden="true">→</span></Link>
         <Link to="/contact" className="btn btn-ghost">Contact our team</Link>
       </div>
       {children}

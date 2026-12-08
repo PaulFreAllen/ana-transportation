@@ -43,10 +43,42 @@ export default function Layout() {
   const { pathname, search } = useLocation()
   useEffect(() => { window.scrollTo(0, 0); setOpen(false) }, [pathname, search])
   useEffect(() => {
+    const targets = document.querySelectorAll('.section h2, .card, .path, .steps li, .cta-band .wrap, .note')
+    if (!targets.length) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('in'))
+      return
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in')
+          io.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' })
+    targets.forEach((el, idx) => {
+      el.classList.add('reveal')
+      if (el.matches('.card, .path, .steps li')) {
+        const siblingIndex = Array.from(el.parentElement?.children || []).indexOf(el)
+        el.style.setProperty('--d', `${Math.min(siblingIndex, 5) * 75}ms`)
+      } else if (idx === 0) {
+        el.style.setProperty('--d', '0ms')
+      }
+      io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [pathname])
+  useEffect(() => {
     if (!open) return
     const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    const onOutside = e => { if (!e.target.closest('.site-header')) setOpen(false) }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onOutside)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onOutside)
+    }
   }, [open])
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -78,7 +110,7 @@ export default function Layout() {
             </nav>
             <p className="f-reg">USDOT {COMPANY.usdot}<br />MC {COMPANY.mc}</p>
           </div>
-          <small>© {new Date().getFullYear()} {COMPANY.name} All rights reserved. Weekly figures are gross revenue estimates, not guaranteed earnings.</small>
+          <small>© {new Date().getFullYear()} {COMPANY.name} All rights reserved.</small>
         </div>
       </footer>
     </>
