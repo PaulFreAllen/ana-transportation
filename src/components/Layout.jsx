@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { COMPANY } from '../config.js'
+import { useI18n } from '../i18n/I18nContext.jsx'
+import LanguagePopover from './LanguagePopover.jsx'
 
 const dev = import.meta.env.DEV
 export const shown = (v, hint) => v || (dev ? hint : null)
@@ -8,6 +10,7 @@ export const shown = (v, hint) => v || (dev ? hint : null)
 const logoSrc = `${import.meta.env.BASE_URL}logo.png`
 
 export default function Layout() {
+  const { t } = useI18n()
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
   const { pathname, search } = useLocation()
@@ -56,18 +59,27 @@ export default function Layout() {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('ana-theme', theme) } catch (e) {}
   }, [theme])
-  const links = [['/', 'Home'], ['/about', 'About'], ['/drivers', 'Drivers'], ['/owner-operators', 'Owner-Operators'], ['/contact', 'Contact']]
+  const links = [
+    ['/', t('nav.home')],
+    ['/about', t('nav.about')],
+    ['/drivers', t('nav.drivers')],
+    ['/owner-operators', t('nav.ownerOperators')],
+    ['/contact', t('nav.contact')],
+  ]
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">{t('nav.skip')}</a>
       <header className="site-header">
         <div className="wrap bar">
-          <Link to="/" className="brand" aria-label="ANA Transportation Inc. home"><img src={logoSrc} alt="ANA Transportation Inc." width="151" height="56" /></Link>
-          <button type="button" className="menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
-          <nav id="nav" className={'main-nav' + (open ? ' open' : '')} aria-label="Main">
+          <Link to="/" className="brand" aria-label={t('nav.homeAria', { company: COMPANY.name })}><img src={logoSrc} alt={COMPANY.name} width="151" height="56" /></Link>
+          <button type="button" className="menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? t('nav.close') : t('nav.menu')}</button>
+          <nav id="nav" className={'main-nav' + (open ? ' open' : '')} aria-label={t('nav.mainAria')}>
             {links.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => isActive ? 'active' : ''}>{label}</NavLink>)}
-            <button type="button" className="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? '☀' : '☾'}</button>
-            <Link to="/apply" className="btn btn-primary">Apply now <span aria-hidden="true">→</span></Link>
+            <div className="nav-tools">
+              <LanguagePopover />
+              <button type="button" className="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t('nav.themeToLight') : t('nav.themeToDark')}>{theme === 'dark' ? '☀' : '☾'}</button>
+            </div>
+            <Link to="/apply" className="btn btn-primary">{t('nav.applyNow')} <span aria-hidden="true">→</span></Link>
           </nav>
         </div>
       </header>
@@ -75,13 +87,13 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="wrap">
           <div className="f-row">
-            <Link to="/" className="f-logo" aria-label="ANA Transportation Inc. home"><img src={logoSrc} alt="ANA Transportation Inc." width="129" height="48" /></Link>
-            <nav className="f-nav" aria-label="Footer">
-              <ul>{links.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}<li><Link to="/apply">Apply</Link></li></ul>
+            <Link to="/" className="f-logo" aria-label={t('nav.homeAria', { company: COMPANY.name })}><img src={logoSrc} alt={COMPANY.name} width="129" height="48" /></Link>
+            <nav className="f-nav" aria-label={t('nav.footerAria')}>
+              <ul>{links.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}<li><Link to="/apply">{t('nav.apply')}</Link></li></ul>
             </nav>
             <p className="f-reg">USDOT {COMPANY.usdot}<br />MC {COMPANY.mc}</p>
           </div>
-          <small>© {new Date().getFullYear()} {COMPANY.name} All rights reserved.</small>
+          <small>{t('footer.rights', { year: new Date().getFullYear(), company: COMPANY.name })}</small>
         </div>
       </footer>
     </>

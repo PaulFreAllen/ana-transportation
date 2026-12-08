@@ -1,13 +1,15 @@
 import { useSearchParams } from 'react-router-dom'
 import { PageHero, usePageTitle } from '../components/ui.jsx'
 import ApplyForm from '../components/ApplyForm.jsx'
+import { useI18n } from '../i18n/I18nContext.jsx'
 
 export default function Apply() {
-  usePageTitle('Apply')
+  const { t } = useI18n()
+  usePageTitle(t('apply.pageTitle'))
   const [p] = useSearchParams()
-  const t = p.get('type')
+  const typeParam = p.get('type')
   return (<>
-    <PageHero eyebrow="Apply" title="Apply to ANA Transportation">Tell us which opportunity you want. The ANA team uses your details to contact you.</PageHero>
-    <section className="section"><div className="wrap narrow"><ApplyForm key={t} initialType={t === 'driver' || t === 'owner' ? t : ''} /></div></section>
+    <PageHero eyebrow={t('apply.eyebrow')} title={t('apply.title')}>{t('apply.lead')}</PageHero>
+    <section className="section"><div className="wrap narrow"><ApplyForm key={typeParam} initialType={typeParam === 'driver' || typeParam === 'owner' ? typeParam : ''} /></div></section>
   </>)
 }

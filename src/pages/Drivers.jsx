@@ -1,36 +1,40 @@
 import { PageHero, Rows, Steps, CtaBand, usePageTitle } from '../components/ui.jsx'
 import { DRIVER, OWNER } from '../config.js'
+import { useI18n } from '../i18n/I18nContext.jsx'
 
 export default function Drivers() {
-  usePageTitle('Company Drivers')
+  const { t } = useI18n()
+  usePageTitle(t('drivers.pageTitle'))
+  const expenseName = key => t(`drivers.expenses.${key}`) || key
+
   return (<>
-    <PageHero eyebrow="Company drivers" title="Drive ANA freight, solo or team">Choose per-mile or percentage pay. Every cost is listed below, before you apply.</PageHero>
+    <PageHero eyebrow={t('drivers.eyebrow')} title={t('drivers.title')}>{t('drivers.lead')}</PageHero>
 
     <section className="section"><div className="wrap">
-      <h2 className="h2">How you are paid</h2>
+      <h2 className="h2">{t('drivers.howPaidTitle')}</h2>
       <div className="paths three">
-        <article className="path"><p className="mono">Company Driver · Option 1</p><p className="big">{DRIVER.cpm}<small>per mile (CPM)</small></p></article>
-        <article className="path"><p className="mono">Company Driver · Option 2</p><p className="big">{DRIVER.share}<small>of gross revenue</small></p></article>
-        <article className="path"><p className="mono">Owner-Operator</p><p className="big">{OWNER.dispatch}<small>dispatch fee (of gross)</small></p></article>
+        <article className="path"><p className="mono">{t('drivers.opt1Label')}</p><p className="big">{DRIVER.cpm}<small>{t('drivers.perMileCpm')}</small></p></article>
+        <article className="path"><p className="mono">{t('drivers.opt2Label')}</p><p className="big">{DRIVER.share}<small>{t('drivers.ofGrossRevenue')}</small></p></article>
+        <article className="path"><p className="mono">{t('drivers.ownerLabel')}</p><p className="big">{OWNER.dispatch}<small>{t('drivers.dispatchFeeOfGross')}</small></p></article>
       </div>
-      <p className="note">Company drivers choose either {DRIVER.cpm} per mile or {DRIVER.share} of gross revenue (they are not added together). Owner-operators pay a {OWNER.dispatch} dispatch fee from gross.</p>
+      <p className="note">{t('drivers.payNote', { cpm: DRIVER.cpm, share: DRIVER.share, dispatch: OWNER.dispatch })}</p>
     </div></section>
 
     <section className="section alt"><div className="wrap">
-      <h2 className="h2">What you pay</h2>
+      <h2 className="h2">{t('drivers.whatPayTitle')}</h2>
       <div className="paths">
-        <article className="card"><h3>Monthly</h3><Rows items={DRIVER.monthly.map(([k, v]) => [k, `${v} / month`])} /></article>
-        <article className="card"><h3>One time</h3><Rows items={DRIVER.oneTime.map(([k, v]) => [k, `${v} once`])} /></article>
+        <article className="card"><h3>{t('drivers.monthly')}</h3><Rows items={DRIVER.monthly.map(([k, v]) => [expenseName(k), t('drivers.perMonth', { amount: v })])} /></article>
+        <article className="card"><h3>{t('drivers.oneTime')}</h3><Rows items={DRIVER.oneTime.map(([k, v]) => [expenseName(k), t('drivers.once', { amount: v })])} /></article>
       </div>
     </div></section>
 
     <section className="section"><div className="wrap">
-      <h2 className="h2">Driver positions</h2>
+      <h2 className="h2">{t('drivers.positionsTitle')}</h2>
       <div className="paths">
-        <article className="path"><h3>Solo</h3><p className="big sm">{DRIVER.gross.solo}<small>weekly gross · {DRIVER.gross.rate}</small></p></article>
-        <article className="path"><h3>Team</h3><p className="big sm">{DRIVER.gross.team}<small>weekly gross · {DRIVER.gross.rate}</small></p></article>
+        <article className="path"><h3>{t('drivers.solo')}</h3><p className="big sm">{DRIVER.gross.solo}<small>{t('drivers.weeklyGross', { rate: DRIVER.gross.rate })}</small></p></article>
+        <article className="path"><h3>{t('drivers.team')}</h3><p className="big sm">{DRIVER.gross.team}<small>{t('drivers.weeklyGross', { rate: DRIVER.gross.rate })}</small></p></article>
       </div>
-      <p className="note">Weekly gross revenue figures are based on loads paying {DRIVER.gross.rate}, before deductions.</p>
+      <p className="note">{t('drivers.positionsNote', { rate: DRIVER.gross.rate })}</p>
     </div></section>
 
     <Steps to="/apply?type=driver" />

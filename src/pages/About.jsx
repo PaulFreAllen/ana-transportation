@@ -1,20 +1,22 @@
 import { PageHero, CtaBand, usePageTitle } from '../components/ui.jsx'
 import { COMPANY } from '../config.js'
+import { useI18n } from '../i18n/I18nContext.jsx'
 
 export default function About() {
-  usePageTitle('About')
+  const { t } = useI18n()
+  usePageTitle(t('about.pageTitle'))
   return (<>
-    <PageHero eyebrow="About us" title="About ANA Transportation">A US trucking company with its own dispatch team.</PageHero>
+    <PageHero eyebrow={t('about.eyebrow')} title={t('about.title')}>{t('about.lead')}</PageHero>
     <section className="section"><div className="wrap two">
       <div>
-        <h2 className="h2">Who we are</h2>
-        <p>ANA Transportation Inc. moves freight in the United States and recruits company drivers and owner-operators to haul it. Our dispatching and operations team works from Uzbekistan.</p>
-        <p>We publish our pay and costs so you can compare them with other carriers before you talk to anyone. Company drivers and owner-operators have different terms, so we keep them separate.</p>
+        <h2 className="h2">{t('about.whoTitle')}</h2>
+        <p>{t('about.p1')}</p>
+        <p>{t('about.p2')}</p>
       </div>
-      <aside className="card id"><p className="mono">Registration</p>
-        <dl className="rows"><div><dt>USDOT</dt><dd>{COMPANY.usdot}</dd></div><div><dt>MC</dt><dd>{COMPANY.mc}</dd></div></dl>
-        <p className="note flat">You can verify both numbers in the FMCSA SAFER system.</p></aside>
+      <aside className="card id"><p className="mono">{t('about.regLabel')}</p>
+        <dl className="rows"><div><dt>{t('about.usdot')}</dt><dd>{COMPANY.usdot}</dd></div><div><dt>{t('about.mc')}</dt><dd>{COMPANY.mc}</dd></div></dl>
+        <p className="note flat">{t('about.fmcsaNote')}</p></aside>
     </div></section>
-    <CtaBand title="Ready to apply?" />
+    <CtaBand title={t('about.ctaTitle')} />
   </>)
 }
